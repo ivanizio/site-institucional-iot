@@ -1,3 +1,35 @@
+const botaoTema = document.querySelector("#btn-tema");
+
+const temaSalvo = localStorage.getItem("tema");
+
+if (temaSalvo === "escuro") {
+  document.documentElement.setAttribute("data-tema", "escuro");
+
+  botaoTema.setAttribute("aria-label", "Ativar tema claro");
+  botaoTema.setAttribute("title", "Ativar tema claro");
+}
+
+botaoTema.addEventListener("click", function () {
+  const temaAtual = document.documentElement.getAttribute("data-tema");
+
+  if (temaAtual === "escuro") {
+    document.documentElement.removeAttribute("data-tema");
+
+    botaoTema.setAttribute("aria-label", "Ativar tema escuro");
+    botaoTema.setAttribute("title", "Ativar tema escuro");
+
+    localStorage.setItem("tema", "claro");
+
+  } else {
+    document.documentElement.setAttribute("data-tema", "escuro");
+
+    botaoTema.setAttribute("aria-label", "Ativar tema claro");
+    botaoTema.setAttribute("title", "Ativar tema claro");
+
+    localStorage.setItem("tema", "escuro");
+  }
+});
+
 const formContato = document.querySelector("#formContato");
 
 formContato.addEventListener("submit", function (event) {
